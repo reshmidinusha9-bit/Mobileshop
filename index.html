@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Techzone Gadget Store</title>
+
+<style>
+body {font-family: Arial; margin:0;}
+
+/* HEADER */
+header {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#222;
+ color:white;
+ padding:15px;
+}
+
+nav a {color:white; margin:10px; text-decoration:none;}
+.search-box {padding:6px;}
+
+/* WELCOME */
+.welcome {
+ text-align:center;
+ font-size:28px;
+ padding:20px;
+ color:darkblue;
+ font-weight:bold;
+}
+
+/* CATEGORY */
+.category-bar {
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ margin-bottom:20px;
+}
+
+.category-bar button {
+ padding:10px;
+ border:none;
+ background:#ddd;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+/* TITLES */
+.section-title {
+ text-align:center;
+ font-size:26px;
+ margin:20px;
+ font-weight:bold;
+}
+
+/* PRODUCTS */
+.products {
+ display:flex;
+ gap:20px;
+ justify-content:center;
+ flex-wrap:wrap;
+}
+
+/* CARD */
+.card {
+ width:220px;
+ padding:15px;
+ border:1px solid #ccc;
+ text-align:center;
+ position:relative;
+ transition:0.3s;
+}
+
+.card:hover {
+ transform:scale(1.05);
+ box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.card img {
+ width:100%;
+ height:150px;
+ object-fit:cover;
+}
+
+/* PRICES */
+.price-old {text-decoration:line-through; color:red;}
+.price-new {color:green; font-weight:bold;}
+
+/* BUTTON */
+button {
+ margin-top:10px;
+ padding:8px;
+ background:black;
+ color:white;
+ border:none;
+ cursor:pointer;
+}
+
+/* BADGE */
+.badge {
+ position:absolute;
+ top:10px;
+ left:10px;
+ background:red;
+ color:white;
+ padding:5px;
+ font-size:12px;
+}
+
+/* OUT OF STOCK */
+.out {
+ color:red;
+ font-weight:bold;
+ margin-top:10px;
+}
+
+/* MODAL */
+.modal {
+ display:none;
+ position:fixed;
+ top:0; left:0;
+ width:100%; height:100%;
+ background:rgba(0,0,0,0.6);
+ justify-content:center;
+ align-items:center;
+}
+
+.modal-content {
+ background:white;
+ padding:20px;
+ width:320px;
+ border-radius:10px;
+}
+
+.close {
+ float:right;
+ cursor:pointer;
+ font-size:20px;
+ font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+ <h1>Techzone</h1>
+ <nav>
+  <a href="#" onclick="showAll()">Home</a>
+  <a href="#" onclick="showAll()">Products</a>
+ </nav>
+ <input type="text" class="search-box" placeholder="Search..." onkeyup="searchProducts()">
+</header>
+
+<!-- WELCOME -->
+<div class="welcome">🚀 Welcome to Techzone</div>
+
+<!-- CATEGORY -->
+<div class="category-bar">
+ <button onclick="showAll()">All</button>
+ <button onclick="filter('phones')">Smart Phone</button>
+ <button onclick="filter('laptops')">Laptop</button>
+ <button onclick="filter('headphones')">Headphones</button>
+ <button onclick="filter('watches')">Smart Watches</button>
+ <button onclick="filter('gaming')">Gaming Accessories</button>
+</div>
+
+<!-- ================= OFFERS ================= -->
+<div class="section-title">🔥 Offers</div>
+
+<div class="products">
+
+<div class="card phones gaming">
+<div class="badge">10% OFF</div>
+<img src="https://st.gsmarena.com/imgroot/reviews/21/apple-iphone-13/lifestyle/-1200w5/gsmarena_001.jpg">
+<h3>iPhone 13</h3>
+<p class="price-old">Rs.170000</p>
+<p class="price-new">Rs.150000</p>
+<button>Buy</button>
+</div>
+
+<div class="card laptops">
+<div class="badge">12% OFF</div>
+<img src="https://dlcdnwebimgs.asus.com/gain/695663ab-72d8-4bc0-9eaf-e971c33872d2/w692">
+<h3>ASUS Laptop</h3>
+<p class="price-old">Rs.120000</p>
+<p class="price-new">Rs.105000</p>
+<button>Buy</button>
+</div>
+
+<div class="card gaming">
+<div class="badge">20% OFF</div>
+<img src="https://m.media-amazon.com/images/I/71vFKBpKakL.jpg">
+<h3>Gaming PC</h3>
+<p class="price-old">Rs.300000</p>
+<p class="price-new">Rs.240000</p>
+<button>Buy</button>
+</div>
+
+</div>
+
+<!-- ================= NEW ARRIVAL ================= -->
+<div class="section-title">🆕 New Arrival</div>
+
+<div class="products">
+
+<div class="card phones">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsx5Ttj9G1GTNFep5vvdWYOJSVJIMvOPnYpg&s">
+<h3>Samsung Galaxy S26</h3>
+<p class="price-new">Rs.320000</p>
+<button onclick="openModal('samsung')">Details</button>
+</div>
+
+<div class="card laptops">
+<img src="https://dlcdnwebimgs.asus.com/gain/695663ab-72d8-4bc0-9eaf-e971c33872d2/w692">
+<h3>ASUS Vivobook 15</h3>
+<p class="price-new">Rs.178000</p>
+<button onclick="openModal('asus')">Details</button>
+</div>
+
+<div class="card headphones">
+<img src="https://m.media-amazon.com/images/I/61CGHv6kmWL.jpg">
+<h3>TWS Earbuds</h3>
+<p class="price-new">Rs.8500</p>
+<button onclick="openModal('tws')">Details</button>
+</div>
+
+<div class="card watches">
+<img src="https://m.media-amazon.com/images/I/61IMRs+o0iL.jpg">
+<h3>Prowatch ZN</h3>
+<p class="price-new">Rs.12000</p>
+<button onclick="openModal('watch')">Details</button>
+</div>
+
+<div class="card phones">
+<img src="https://m.media-amazon.com/images/I/71SGl7xwR-L._AC_UF1000,1000_QL80_.jpg">
+<h3>Google Pixel 6 5G</h3>
+<p class="price-new">Rs.185000</p>
+<button onclick="openModal('pixel')">Details</button>
+</div>
+
+</div>
+
+<!-- ================= OUT OF STOCK ================= -->
+<div class="section-title">🚫 Out of Stock</div>
+
+<div class="products">
+
+<div class="card phones">
+<img src="https://m.media-amazon.com/images/I/61ZjlBOp+rL._AC_UF1000,1000_QL80_.jpg">
+<h3>Vivo X399 Ultra</h3>
+<div class="out">Out of Stock</div>
+</div>
+
+<div class="card laptops">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrmHv5SYtofBHUUNTCmRb72S7XqDJDwcUHbQ&s">
+<h3>MSI Gaming Laptop</h3>
+<div class="out">Out of Stock</div>
+</div>
+
+<div class="card watches">
+<img src="https://m.media-amazon.com/images/I/61d3h5xVg2L._AC_UF1000,1000_QL80_.jpg">
+<h3>Mid Range Watches</h3>
+<div class="out">Out of Stock</div>
+</div>
+
+</div>
+
+<!-- ================= MODAL ================= -->
+<div id="modal" class="modal">
+ <div class="modal-content">
+  <span class="close" onclick="closeModal()">×</span>
+  <div id="modal-text"></div>
+ </div>
+</div>
+
+<script>
+
+/* SHOW ALL */
+function showAll(){
+ document.querySelectorAll(".card").forEach(c=>{
+  c.style.display="block";
+ });
+}
+
+/* FILTER */
+function filter(type){
+ document.querySelectorAll(".card").forEach(c=>{
+  c.style.display="none";
+ });
+ document.querySelectorAll("."+type).forEach(c=>{
+  c.style.display="block";
+ });
+}
+
+/* SEARCH */
+function searchProducts(){
+ let input=document.querySelector(".search-box").value.toLowerCase();
+ document.querySelectorAll(".card").forEach(card=>{
+  card.style.display = card.innerText.toLowerCase().includes(input) ? "block":"none";
+ });
+}
+
+/* MODAL */
+function openModal(type){
+
+ let content="";
+
+ if(type=="samsung"){
+ content=`<h3>Samsung Galaxy S26</h3>
+ <p>📱 AI Flagship Phone</p>
+ <p>📸 Ultra Camera System</p>
+ <p>🔋 Long Battery Life</p>
+ <p>💰 Rs.320000</p>`;
+ }
+
+ if(type=="asus"){
+ content=`<h3>ASUS Vivobook 15</h3>
+ <p>💻 Student Laptop</p>
+ <p>⚡ Fast Performance</p>
+ <p>💰 Rs.178000</p>`;
+ }
+
+ if(type=="tws"){
+ content=`<h3>TWS Earbuds</h3>
+ <p>🎧 Wireless Sound</p>
+ <p>🔊 Deep Bass</p>
+ <p>💰 Rs.8500</p>`;
+ }
+
+ if(type=="watch"){
+ content=`<h3>Prowatch ZN</h3>
+ <p>⌚ Fitness Tracking</p>
+ <p>❤️ Health Monitor</p>
+ <p>💰 Rs.12000</p>`;
+ }
+
+ if(type=="pixel"){
+ content=`<h3>Google Pixel 6 5G</h3>
+ <p>📸 Best Camera Phone</p>
+ <p>🤖 Pure Android</p>
+ <p>💰 Rs.185000</p>`;
+ }
+
+ document.getElementById("modal-text").innerHTML=content;
+ document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+ document.getElementById("modal").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
+
+
